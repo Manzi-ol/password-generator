@@ -1,55 +1,72 @@
-# Python Password Generator
+# Password Generator
 
-Project #09 of Manzi's 100 GitHub Projects Roadmap.
+> Generate cryptographically secure passwords and check the strength of existing ones — **entropy-based scoring**.
 
-A command-line password generator with full customization options, strength rating, and color output.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+
+---
 
 ## Features
 
-- Cryptographically secure (`secrets` module — not `random`)
-- Custom length and count
-- Toggle uppercase, lowercase, digits, symbols
-- Exclude ambiguous characters (`0`, `O`, `1`, `l`, `I`)
-- PIN mode (`--only-digits`)
-- Password strength rating (Weak → Very Strong)
-- Colored terminal output
+- Uses Python's `secrets` module — cryptographically random (not `random`)
+- Guarantees at least one character from each selected character class
+- Final shuffle with `SystemRandom` — no predictable patterns
+- **Strength checker** — scores passwords on 6 criteria + calculates entropy in bits
+- Generate multiple passwords at once with `--count`
+- Toggle uppercase, digits, and symbols on/off
 
-## Requirements
+---
 
-Python 3.10+ — no third-party packages needed.
-
-## Usage
+## Install & Run
 
 ```bash
-# Default: 16-char password with all character sets
-python password_generator.py
+git clone https://github.com/Manzi-ol/password-generator
+cd password-generator
+# No pip install needed — standard library only
 
-# 20 characters, generate 5 at once
-python password_generator.py -l 20 -n 5
-
-# No symbols
-python password_generator.py -l 16 --no-symbols
-
-# 6-digit PIN, generate 4
-python password_generator.py --only-digits -l 6 -n 4
-
-# Exclude confusable characters
-python password_generator.py -l 12 --no-ambiguous
+python generator.py --length 16 --count 5
+python generator.py --length 24 --no-symbols
+python generator.py --check "MyPassword123!"
 ```
 
-## Options
+---
 
-| Flag | Description |
-|------|-------------|
-| `-l`, `--length` | Password length (default: 16) |
-| `-n`, `--count` | How many to generate (default: 1) |
-| `--no-upper` | Exclude uppercase letters |
-| `--no-lower` | Exclude lowercase letters |
-| `--no-digits` | Exclude digits |
-| `--no-symbols` | Exclude symbols |
-| `--no-ambiguous` | Exclude `0 O 1 l I` |
-| `--only-digits` | Digits only (PIN mode) |
+## Example Output
 
-## Part of
+```
+  Generated 5 password(s) — length 16:
 
-[Manzi's 100 GitHub Projects Roadmap](https://github.com/Manzi-ol/umudugudu-v4) — Phase 1: Foundations
+   1. kR#9mPvLqX@2nWsB   [Very Strong]
+   2. Tj$7xNcAeK!4pYqM   [Very Strong]
+   3. bQ&3hLwFuZ@8rVdN   [Very Strong]
+```
+
+```
+  Password : MyPassword123!
+  Strength : Good  (4/6)
+  Entropy  : 65.5 bits
+  Tips     :
+    • Use at least 16 characters
+```
+
+---
+
+## Strength Scoring
+
+| Score | Label |
+|-------|-------|
+| 6/6 | Very Strong |
+| 5/6 | Strong |
+| 4/6 | Good |
+| 3/6 | Fair |
+| ≤2/6 | Weak |
+
+---
+
+## Zero Dependencies
+
+Standard library only — `secrets`, `string`, `re`, `math`.
+
+---
+
+*Part of [Manzi's 100 GitHub Projects Roadmap](https://github.com/Manzi-ol) · Project #09*
