@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manzi-password-generator"
+version = "0.1.0"
+description = "Generate cryptographically secure passwords and check the strength of existing ones — entropy-based scoring."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Manzi Olivier", email = "manzi.dior@gmail.com" }]
+keywords = ["cli", "python", "manzi-olivier"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+password-generator = "password_generator:main"
+
+[project.urls]
+Homepage = "https://github.com/Manzi-ol/password-generator"
+Releases = "https://github.com/Manzi-ol/password-generator/releases"
+
+[tool.setuptools]
+py-modules = ["password_generator"]
